@@ -5,6 +5,18 @@ allowBuilds:
 overrides:
   "smol-toml@<1.9.0": "1.9.1"
   "katex@<0.18.2": "0.19.1"
+  # rulesync 29.0.0 が 1.31.0 に固定しており、親の更新ではメジャー更新が必要になるため
+  # 修正版を指定する（GHSA-22jm-h49p-29qw、GHSA-rvq5-wwqv-78pq、GHSA-6prh-2h8m-c8cw）。
+  # rulesync を 1.32.0 以上に依存する版へ上げたら削除する。
+  "@modelcontextprotocol/sdk@<1.32.0": "1.32.2"
+  # textlint 15.8.0 は glob ^13 に依存し、glob 13 は修正のない minimatch 10 系を使う
+  # （GHSA-g3hv-75wg-m249。glob 自体の GHSA-3g3m-2fjr-6pw4 も 14.0.2 以上で修正）。
+  # 最新の textlint も glob 13 のままなので、textlint に限定して glob を 14 系に上げる。
+  # textlint が glob 14 以上に依存する版になったら削除する。
+  "textlint>glob": "14.0.6"
+  # glob 14 の依存（^11.0.5）で解決される最新の 11.0.9 は、共有 Renovate 設定の待機期間
+  # （14 日）を満たさないため、満たす修正済みの版に固定する。glob の override と一緒に削除する。
+  "glob@14.0.6>minimatch": "11.0.8"
 patchedDependencies:
   "sprintf-js@1.0.3": "patches/sprintf-js@1.0.3.patch"
   "braces@3.0.3": "patches/braces@3.0.3.patch"
