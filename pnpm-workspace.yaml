@@ -5,6 +5,10 @@ allowBuilds:
 overrides:
   "smol-toml@<1.9.0": "1.9.1"
   "katex@<0.18.2": "0.19.1"
+  # rulesync 29.0.0 が 1.31.0 に固定しており、親の更新ではメジャー更新が必要になるため
+  # 修正版を指定する（GHSA-22jm-h49p-29qw、GHSA-rvq5-wwqv-78pq、GHSA-6prh-2h8m-c8cw）。
+  # rulesync を 1.32.0 以上に依存する版へ上げたら削除する。
+  "@modelcontextprotocol/sdk@<1.32.0": "1.32.2"
 patchedDependencies:
   "sprintf-js@1.0.3": "patches/sprintf-js@1.0.3.patch"
   "braces@3.0.3": "patches/braces@3.0.3.patch"
