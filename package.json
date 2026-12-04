@@ -4,7 +4,7 @@
   "description": "Development tool dependencies for tqer39 profile (run via lefthook).",
   "packageManager": "pnpm@12.14.0",
   "devDependencies": {
-    "cspell": "10.5.0",
+    "cspell": "10.5.2",
     "markdownlint-cli2": "0.24.1",
     "oxfmt": "0.78.0",
     "oxlint": "1.88.0",
