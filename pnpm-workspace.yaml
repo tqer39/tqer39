@@ -16,7 +16,7 @@ overrides:
   "textlint>glob": "14.0.6"
   # glob 14 の依存（^11.0.5）で解決される最新の 11.0.9 は、共有 Renovate 設定の待機期間
   # （14 日）を満たさないため、満たす修正済みの版に固定する。glob の override と一緒に削除する。
-  "glob@14.0.6>minimatch": "11.0.8"
+  "glob@14.0.6>minimatch": "11.0.10"
 patchedDependencies:
   "sprintf-js@1.0.3": "patches/sprintf-js@1.0.3.patch"
   "braces@3.0.3": "patches/braces@3.0.3.patch"
