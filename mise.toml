@@ -1,6 +1,6 @@
 [tools]
 node = "24"
-pnpm = "12.14.0"
+pnpm = "12.27.0"
 lefthook = "2.3.1"
 yamllint = "1.38.0"
 actionlint = "1.7.12"
