@@ -1,4 +1,4 @@
-// cspell:ignore vsprintf pxjq
+// cspell:ignore vsprintf pxjq rfgr cjwv
 const assert = require("node:assert/strict");
 const { createRequire } = require("node:module");
 
@@ -61,6 +61,22 @@ const glob = dependency(["textlint", "glob"]);
   new glob.Glob(pattern, { cwd: __dirname });
   const elapsedMs = Number(process.hrtime.bigint() - start) / 1e6;
   assert.ok(elapsedMs < 100, `glob pattern compilation took ${elapsedMs.toFixed(1)} ms`);
+}
+
+// GHSA-rfgr-cjwv-66j6: semver 7.8.5 以前は "=" や "v" が続く範囲の解析が入力長の 2 乗で遅くなる。
+const semver = dependency([
+  "textlint",
+  "read-package-up",
+  "read-pkg",
+  "normalize-package-data",
+  "semver",
+]);
+{
+  // 7.8.5 では約 0.7 秒、7.8.6 では 1 ms 未満。
+  const start = process.hrtime.bigint();
+  assert.equal(semver.validRange("=".repeat(16000)), null);
+  const elapsedMs = Number(process.hrtime.bigint() - start) / 1e6;
+  assert.ok(elapsedMs < 100, `semver range parsing took ${elapsedMs.toFixed(1)} ms`);
 }
 
 console.log("Dependency security regression tests passed.");
