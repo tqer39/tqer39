@@ -1,4 +1,4 @@
-// cspell:ignore vsprintf pxjq rfgr cjwv
+// cspell:ignore vsprintf pxjq rfgr cjwv mrhx
 const assert = require("node:assert/strict");
 const { createRequire } = require("node:module");
 
@@ -77,6 +77,17 @@ const semver = dependency([
   assert.equal(semver.validRange("=".repeat(16000)), null);
   const elapsedMs = Number(process.hrtime.bigint() - start) / 1e6;
   assert.ok(elapsedMs < 100, `semver range parsing took ${elapsedMs.toFixed(1)} ms`);
+}
+
+// GHSA-mrhx-c7xc-m3w5: zod 4.6.5 以前は上限付きの配列でも要素ごとに issue を積み上げる。
+// 4.6.6 以降は要素を解析する前に上限の検査で打ち切る。
+const z = dependency(["rulesync", "zod"]);
+{
+  const result = z.array(z.string()).max(2).safeParse(Array(100000).fill(1));
+  assert.deepEqual(
+    result.error.issues.map((issue) => issue.code),
+    ["too_big"],
+  );
 }
 
 console.log("Dependency security regression tests passed.");
