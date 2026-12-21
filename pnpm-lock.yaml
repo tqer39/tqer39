@@ -185,8 +185,7 @@ overrides:
   smol-toml@<1.9.0: 1.9.1
   katex@<0.18.2: 0.19.1
   '@modelcontextprotocol/sdk@<1.32.0': 1.32.2
-  textlint>glob: 14.0.7
-  glob@14.0.6>minimatch: 11.0.10
+  textlint>glob: 14.0.8
 
 patchedDependencies:
   braces@3.0.3: a71a1ad07037d4cb5d12fca41839ab2a3b93563161ee18aefcac23edd33b09e0
@@ -1786,8 +1785,8 @@ packages:
     resolution: {integrity: sha512-AOIgSQCepiJYwP3ARnGx+5VnTu2HBYdzbGP45eLw1vr3zB3vZLeyed1sC9hnbcOc9/SrMyM5RPQrkGz4aS9Zow==}
     engines: {node: '>= 6'}
 
-  glob@14.0.7:
-    resolution: {integrity: sha512-ob8P0VbyEjcLG2ycNYmzYhZj65kkcN5b7tt5moGhTq3rkXtuU8MB+i0GIzPtLnSHVF2DkK4M+nQRojDvsOGVJw==}
+  glob@14.0.8:
+    resolution: {integrity: sha512-w68coPgTFGTQL94gtdcEn5pStLRCySYfa4ixIAjvGPBt5mAsLGc4idY61sWUiy8SO3EfZ10UPzAgcnSikzYh7g==}
     engines: {node: 18 || 20 || >=22}
 
   global-directory@5.0.0:
@@ -5102,7 +5101,7 @@ snapshots:
     dependencies:
       is-glob: 4.0.3
 
-  glob@14.0.7:
+  glob@14.0.8:
     dependencies:
       minimatch: 11.0.10
       minipass: 7.1.3
@@ -6977,7 +6976,7 @@ snapshots:
       '@textlint/utils': 15.8.0
       debug: 4.4.3
       file-entry-cache: 10.1.4
-      glob: 14.0.7
+      glob: 14.0.8
       md5: 2.3.0
       optionator: 0.9.4
       path-to-glob-pattern: 2.0.1
