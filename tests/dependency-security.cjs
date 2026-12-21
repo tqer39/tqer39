@@ -1,4 +1,4 @@
-// cspell:ignore vsprintf
+// cspell:ignore vsprintf pxjq
 const assert = require("node:assert/strict");
 const { createRequire } = require("node:module");
 
@@ -47,6 +47,20 @@ const braces = dependency(["markdownlint-cli2", "micromatch", "braces"]);
     });
   }
   assert.doesNotThrow(() => braces("{".repeat(64) + "a,b" + "}".repeat(64)));
+}
+
+// glob の既定の入口は minimatch を同梱したバンドルで、node_modules の minimatch を読まない。
+// 14.0.7 以前の同梱版（minimatch 11.0.5）が戻っていないことを、バンドルの挙動で確かめる。
+const glob = dependency(["textlint", "glob"]);
+{
+  // minimatch 11.0.8 以降は先頭の "!" もエスケープする。
+  assert.equal(glob.escape("!a#b"), "\\!a#b");
+  // GHSA-cf2h-pxjq-68xw: 11.0.5 では数百 ms かかる多数のセグメントのパターン。
+  const pattern = Array(8000).fill("*").join("/");
+  const start = process.hrtime.bigint();
+  new glob.Glob(pattern, { cwd: __dirname });
+  const elapsedMs = Number(process.hrtime.bigint() - start) / 1e6;
+  assert.ok(elapsedMs < 100, `glob pattern compilation took ${elapsedMs.toFixed(1)} ms`);
 }
 
 console.log("Dependency security regression tests passed.");
