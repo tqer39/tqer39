@@ -207,8 +207,8 @@ importers:
         specifier: 1.97.0
         version: 1.97.0
       rulesync:
-        specifier: 37.1.0
-        version: 37.1.0
+        specifier: 39.0.0
+        version: 39.0.0
       textlint:
         specifier: 15.8.0
         version: 15.8.0
@@ -1923,10 +1923,6 @@ packages:
     resolution: {integrity: sha512-SFNOvSJ+Dgf/9An904Yx+CgSlIPCkIpao4qo51lpee25TIRejdH3rhR4EZMGoNx3/TP3O+wzWuiTFl4sqbltzA==}
     hasBin: true
 
-  js-yaml@5.4.3:
-    resolution: {integrity: sha512-yzzNtgczwgoVHNigCyKTXcQJU4Y8t/ikU4UxXW0BvrLfHTGWZhsNcOT2s/a7vn81/4KqVnNmHjaUEPlvWnNwVw==}
-    hasBin: true
-
   js-yaml@5.5.0:
     resolution: {integrity: sha512-paNr4LFIFPjeeSmwNYdrb8FafLLG/Cr2Af3GjbsHJ5CxIjH4r0c2emlmRdAtpPAieP1gRVzk6buBbVP5gBMGAg==}
     hasBin: true
@@ -2489,8 +2485,8 @@ packages:
     resolution: {integrity: sha512-nLTrUKm2UyiL7rlhapu/Zl45FwNgkZGaCpZbIHajDYgwlJCOzLSk+cIPAnsEqV955GjILJnKbdQC1nVPz+gAYQ==}
     engines: {node: '>= 18'}
 
-  rulesync@37.1.0:
-    resolution: {integrity: sha512-w+bcVGKaxWiwjvqsfX+kMMJ8cn7TkntaDELyKG9nTiBfGN7bKj4K+znyjlYi2uO+jfemNCnC6455ME9CAZ9NoQ==}
+  rulesync@39.0.0:
+    resolution: {integrity: sha512-uclHfODtJ26t/HoQyPJzHnyZdgrWOLStKxq0WzKrumlEN6pbBjU6WqhiqO7RTvlmCeR6C5+Q1dl+3D8sbtkFXw==}
     engines: {node: '>=22.0.0', pnpm: '>=10'}
     hasBin: true
 
@@ -4768,10 +4764,6 @@ snapshots:
     dependencies:
       argparse: 2.0.1
 
-  js-yaml@5.4.3:
-    dependencies:
-      argparse: 2.0.1
-
   js-yaml@5.5.0:
     dependencies:
       argparse: 3.0.4
@@ -5560,7 +5552,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  rulesync@37.1.0:
+  rulesync@39.0.0:
     dependencies:
       '@inquirer/checkbox': 5.2.6
       '@modelcontextprotocol/sdk': 1.32.1(zod@4.6.7)
@@ -5572,7 +5564,7 @@ snapshots:
       es-toolkit: 1.52.0
       globby: 16.2.4
       gray-matter: 4.0.3
-      js-yaml: 5.4.3
+      js-yaml: 5.5.0
       jsonc-parser: 3.3.1
       minisearch: 7.2.0
       smol-toml: 1.9.1
